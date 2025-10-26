@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>App.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">demo</a> &gt; <a href="index.source.html" class="el_package">com.example</a> &gt; <span class="el_source">App.java</span></div><h1>App.java</h1><pre class="source lang-java linenums">package com.example;
+
+import org.thymeleaf.TemplateEngine;
+import org.thymeleaf.templatemode.TemplateMode;
+import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
+
+import com.example.controller.ProdutoController;
+import com.example.GerenciadorDeProdutos;
+
+import io.javalin.Javalin;
+import io.javalin.http.staticfiles.Location;
+import io.javalin.rendering.template.JavalinThymeleaf;
+
+<span class="nc" id="L14">public class App {</span>
+    private static Javalin server;
+
+    public static int startServer(int port) {
+        // Se já existe um servidor, para ele primeiro
+<span class="pc bpc" id="L19" title="1 of 2 branches missed.">        if (server != null) {</span>
+<span class="nc" id="L20">            stopServer();</span>
+        }
+
+<span class="fc" id="L23">        JavalinThymeleaf.init(getTemplateEngine());</span>
+        
+<span class="fc" id="L25">        GerenciadorDeProdutos service = GerenciadorDeProdutos.getInstance();</span>
+<span class="fc" id="L26">        ProdutoController controller = new ProdutoController(service);</span>
+
+        // Tenta iniciar na porta especificada, se falhar tenta a próxima
+<span class="pc bpc" id="L29" title="1 of 2 branches missed.">        for (int currentPort = port; currentPort &lt; port + 10; currentPort++) {</span>
+            try {
+                // Cria e configura o servidor
+<span class="fc" id="L32">                Javalin newServer = Javalin.create(config -&gt; {</span>
+<span class="fc" id="L33">                    config.staticFiles.add(&quot;/public&quot;, Location.CLASSPATH);</span>
+<span class="fc" id="L34">                    config.showJavalinBanner = false;</span>
+<span class="fc" id="L35">                });</span>
+
+                // Configura todas as rotas antes de tentar iniciar
+<span class="fc" id="L38">                configureRoutes(newServer, controller);</span>
+
+                // Tenta iniciar o servidor
+<span class="fc" id="L41">                newServer.start(currentPort);</span>
+                
+                // Se chegou aqui, o servidor iniciou com sucesso
+<span class="fc" id="L44">                server = newServer;</span>
+<span class="fc" id="L45">                System.out.println(&quot;Servidor iniciado com sucesso na porta &quot; + currentPort);</span>
+<span class="fc" id="L46">                return currentPort;</span>
+<span class="fc" id="L47">            } catch (Exception e) {</span>
+<span class="fc" id="L48">                System.out.println(&quot;Não foi possível iniciar na porta &quot; + currentPort + &quot;, tentando próxima...&quot;);</span>
+<span class="pc bpc" id="L49" title="1 of 2 branches missed.">                if (currentPort == port + 9) {</span>
+<span class="nc" id="L50">                    throw new RuntimeException(&quot;Não foi possível iniciar o servidor em nenhuma porta&quot;, e);</span>
+                }
+            }
+        }
+
+        // Este código nunca será alcançado devido ao return ou throw acima
+<span class="nc" id="L56">        throw new RuntimeException(&quot;Não foi possível iniciar o servidor em nenhuma porta&quot;);</span>
+    }
+
+    private static void configureRoutes(Javalin app, ProdutoController controller) {
+<span class="fc" id="L60">        app.get(&quot;/&quot;, ctx -&gt; ctx.redirect(&quot;/produtos&quot;));</span>
+<span class="fc" id="L61">        app.get(&quot;/produtos&quot;, controller::listar);</span>
+<span class="fc" id="L62">        app.get(&quot;/produtos/novo&quot;, controller::exibirFormularioCadastro);</span>
+<span class="fc" id="L63">        app.get(&quot;/produtos/editar/{id}&quot;, controller::exibirFormularioEdicao);</span>
+<span class="fc" id="L64">        app.post(&quot;/produtos&quot;, controller::cadastrar);</span>
+<span class="fc" id="L65">        app.post(&quot;/produtos/atualizar&quot;, controller::atualizar);</span>
+<span class="fc" id="L66">        app.post(&quot;/produtos/deletar&quot;, controller::deletar);</span>
+<span class="fc" id="L67">    }</span>
+
+    public static void stopServer() {
+<span class="pc bpc" id="L70" title="1 of 2 branches missed.">        if (server != null) {</span>
+<span class="fc" id="L71">            server.stop();</span>
+<span class="fc" id="L72">            server = null;</span>
+        }
+<span class="fc" id="L74">    }</span>
+
+    public static void main(String[] args) {
+        // Use the shared singleton so tests can interact with the same in-memory data
+<span class="nc" id="L78">        startServer(7000);</span>
+<span class="nc" id="L79">    }</span>
+
+    private static TemplateEngine getTemplateEngine() {
+<span class="fc" id="L82">        ClassLoaderTemplateResolver resolver = new ClassLoaderTemplateResolver();</span>
+<span class="fc" id="L83">        resolver.setPrefix(&quot;/templates/&quot;); </span>
+<span class="fc" id="L84">        resolver.setSuffix(&quot;.html&quot;);</span>
+<span class="fc" id="L85">        resolver.setTemplateMode(TemplateMode.HTML);</span>
+<span class="fc" id="L86">        resolver.setCharacterEncoding(&quot;UTF-8&quot;);</span>
+
+<span class="fc" id="L88">        TemplateEngine templateEngine = new TemplateEngine();</span>
+<span class="fc" id="L89">        templateEngine.setTemplateResolver(resolver);</span>
+
+<span class="fc" id="L91">        return templateEngine;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

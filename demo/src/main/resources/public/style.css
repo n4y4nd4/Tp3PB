@@ -1,23 +1,17 @@
-/* src/main/resources/public/style.css */
-
-/* Corpo e Fonte Base */
 body {
     font-family: Arial, sans-serif;
-    padding-top: 20px; /* Adiciona um pequeno padding no topo da página */
+    padding-top: 20px; 
 }
 
-/* Estilo para a tabela */
 #tabela-produtos {
     margin-top: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave para destacar */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
 }
 
-/* Estilo para a área de formulários */
 .container {
-    max-width: 900px; /* Limita a largura para melhor leitura em telas grandes */
+    max-width: 900px;
 }
 
-/* Destaca a mensagem de erro */
 #mensagem-erro {
     font-weight: bold;
 }

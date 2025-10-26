@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProdutoController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">demo</a> &gt; <a href="index.source.html" class="el_package">com.example.controller</a> &gt; <span class="el_source">ProdutoController.java</span></div><h1>ProdutoController.java</h1><pre class="source lang-java linenums">package com.example.controller;
+
+import java.math.BigDecimal;
+import java.util.Map;
+
+import com.example.GerenciadorDeProdutos;
+import com.example.Produto;
+
+import io.javalin.http.Context;
+
+public class ProdutoController {
+
+    private final GerenciadorDeProdutos service;
+    
+<span class="fc" id="L15">    public ProdutoController(GerenciadorDeProdutos service) {</span>
+<span class="fc" id="L16">        this.service = service;</span>
+<span class="fc" id="L17">    }</span>
+
+    public void listar(Context ctx) {
+        try {
+<span class="fc" id="L21">            ctx.render(&quot;produtos/lista.html&quot;, Map.of(&quot;produtos&quot;, service.listarTodos())); </span>
+<span class="fc" id="L22">        } catch (RuntimeException e) {</span>
+<span class="fc" id="L23">            ctx.status(500).render(&quot;erro.html&quot;, Map.of(&quot;mensagem&quot;, &quot;Erro de Serviço (500): Falha na comunicação com o sistema.&quot;));</span>
+<span class="fc" id="L24">        }</span>
+<span class="fc" id="L25">    }</span>
+    
+    public void exibirFormularioCadastro(Context ctx) {
+<span class="fc" id="L28">        ctx.render(&quot;produtos/cadastro.html&quot;, Map.of(&quot;titulo&quot;, &quot;Novo Produto&quot;));</span>
+<span class="fc" id="L29">    }</span>
+
+    public void exibirFormularioEdicao(Context ctx) {
+<span class="fc" id="L32">        int id = Integer.parseInt(ctx.pathParam(&quot;id&quot;));</span>
+        
+        try {
+<span class="fc" id="L35">            Produto produto = service.buscarPorId(id);</span>
+<span class="pc bpc" id="L36" title="1 of 2 branches missed.">            if (produto != null) {</span>
+<span class="fc" id="L37">                ctx.render(&quot;produtos/edicao.html&quot;, Map.of(&quot;produto&quot;, produto, &quot;titulo&quot;, &quot;Editar Produto&quot;));</span>
+            } else {
+<span class="nc" id="L39">                ctx.status(404).render(&quot;erro.html&quot;, Map.of(&quot;mensagem&quot;, &quot;Produto não encontrado para edição.&quot;));</span>
+            }
+<span class="nc" id="L41">        } catch (RuntimeException e) {</span>
+<span class="nc" id="L42">            ctx.status(500).render(&quot;erro.html&quot;, Map.of(&quot;mensagem&quot;, &quot;Erro de Serviço (500): Falha ao buscar produto.&quot;));</span>
+<span class="fc" id="L43">        }</span>
+<span class="fc" id="L44">    }</span>
+
+    public void cadastrar(Context ctx) {
+        try {
+<span class="fc" id="L48">            String nome = ctx.formParam(&quot;nome&quot;);</span>
+<span class="fc" id="L49">            BigDecimal preco = new BigDecimal(ctx.formParam(&quot;preco&quot;).replace(&quot;,&quot;, &quot;.&quot;)); </span>
+
+<span class="fc" id="L51">            service.adicionar(nome, preco);</span>
+<span class="fc" id="L52">            ctx.redirect(&quot;/produtos&quot;);</span>
+            
+<span class="fc" id="L54">        } catch (IllegalArgumentException e) { </span>
+<span class="fc" id="L55">            ctx.status(400).render(&quot;erro.html&quot;, Map.of(&quot;mensagem&quot;, &quot;Erro de Validação: &quot; + e.getMessage()));</span>
+<span class="nc" id="L56">        } catch (RuntimeException e) {</span>
+<span class="nc" id="L57">            ctx.render(&quot;erro.html&quot;, Map.of(&quot;mensagem&quot;, &quot;Erro de Sistema Inesperado (500): Tente novamente.&quot;));</span>
+<span class="fc" id="L58">        }</span>
+<span class="fc" id="L59">    }</span>
+    
+    public void atualizar(Context ctx) {
+        try {
+<span class="fc" id="L63">            int id = Integer.parseInt(ctx.formParam(&quot;id&quot;));</span>
+<span class="fc" id="L64">            String nome = ctx.formParam(&quot;nome&quot;);</span>
+<span class="fc" id="L65">            BigDecimal preco = new BigDecimal(ctx.formParam(&quot;preco&quot;).replace(&quot;,&quot;, &quot;.&quot;)); </span>
+
+<span class="fc" id="L67">            service.atualizar(id, nome, preco);</span>
+<span class="fc" id="L68">            ctx.redirect(&quot;/produtos&quot;);</span>
+            
+<span class="fc" id="L70">        } catch (IllegalArgumentException e) {</span>
+<span class="fc" id="L71">            ctx.status(400).render(&quot;erro.html&quot;, Map.of(&quot;mensagem&quot;, &quot;Erro de Validação: &quot; + e.getMessage()));</span>
+<span class="nc" id="L72">        } catch (RuntimeException e) {</span>
+<span class="nc" id="L73">            ctx.render(&quot;erro.html&quot;, Map.of(&quot;mensagem&quot;, &quot;Erro de Sistema Inesperado (500): Tente novamente.&quot;));</span>
+<span class="fc" id="L74">        }</span>
+<span class="fc" id="L75">    }</span>
+    
+    public void deletar(Context ctx) {
+        try {
+<span class="fc" id="L79">            int id = Integer.parseInt(ctx.formParam(&quot;id&quot;)); </span>
+<span class="pc bpc" id="L80" title="1 of 2 branches missed.">            if (service.remover(id)) {</span>
+<span class="fc" id="L81">                ctx.redirect(&quot;/produtos&quot;);</span>
+            } else {
+<span class="nc" id="L83">                ctx.status(404).render(&quot;erro.html&quot;, Map.of(&quot;mensagem&quot;, &quot;Produto não encontrado para remoção.&quot;));</span>
+            }
+<span class="nc" id="L85">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L86">            ctx.status(400).render(&quot;erro.html&quot;, Map.of(&quot;mensagem&quot;, &quot;ID inválido.&quot;));</span>
+<span class="nc" id="L87">        } catch (RuntimeException e) {</span>
+<span class="nc" id="L88">            ctx.render(&quot;erro.html&quot;, Map.of(&quot;mensagem&quot;, &quot;Erro de Sistema Inesperado (500): Tente novamente.&quot;));</span>
+<span class="pc" id="L89">        }</span>
+<span class="fc" id="L90">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

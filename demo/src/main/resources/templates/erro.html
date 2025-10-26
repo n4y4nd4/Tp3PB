@@ -10,9 +10,16 @@
     <div class="container mt-5">
         <div class="alert alert-danger" role="alert" id="erro-alerta">
             <h4 class="alert-heading">Falha na Regra de Negócio (400)</h4>
-            <p th:text="${mensagem}" id="mensagem-erro"></p>
+            <p id="mensagemErro" th:text="${mensagem}"></p>
             <hr>
             <p class="mb-0">A operação não pôde ser concluída. Verifique os dados e tente novamente.</p>
+
+            <!-- Tratamento visual do erro 500 -->
+            <div th:if="${mensagem == null or mensagem.contains('500')}">
+                <hr>
+                <h4 class="alert-heading text-danger">Erro de Sistema Inesperado (500)</h4>
+                <p>Ocorreu uma falha interna no servidor. Por favor, tente novamente mais tarde.</p>
+            </div>
         </div>
         <a th:href="@{/produtos}" class="btn btn-primary">Voltar para a Lista</a>
     </div>

@@ -19,6 +19,7 @@ public class GerenciadorDeProdutosTest {
     @BeforeEach
     void setUp() {
         gerenciador = new GerenciadorDeProdutos(); 
+        GerenciadorDeProdutos.setSimularFalha(false); 
     }
 
     @Test
@@ -49,6 +50,38 @@ public class GerenciadorDeProdutosTest {
         );
     }
     
+    @Test
+    void testFalhaDeSistemaSimulada() {
+        GerenciadorDeProdutos.setSimularFalha(true); 
+
+        RuntimeException addException = assertThrows(RuntimeException.class, () -> 
+            gerenciador.adicionar("HD Externo", new BigDecimal("300.00")),
+            "Adicionar deve lançar RuntimeException quando a falha está ativa."
+        );
+        assertTrue(addException.getMessage().contains("Falha no sistema durante a adição"), 
+                   "A mensagem de erro deve indicar falha de sistema.");
+        
+        GerenciadorDeProdutos.setSimularFalha(false); 
+        gerenciador.adicionar("Produto Normal", new BigDecimal("10.00")); 
+        GerenciadorDeProdutos.setSimularFalha(true); 
+        
+        RuntimeException removeException = assertThrows(RuntimeException.class, () -> 
+            gerenciador.remover(1), 
+            "Remover deve lançar RuntimeException quando a falha está ativa."
+        );
+        assertTrue(removeException.getMessage().contains("Falha no sistema durante a remoção"),
+                   "A mensagem de erro deve indicar falha de sistema.");
+
+        RuntimeException listException = assertThrows(RuntimeException.class, () -> 
+            gerenciador.listarTodos(),
+            "Listar deve lançar RuntimeException quando a falha está ativa."
+        );
+        assertTrue(listException.getMessage().contains("Falha no sistema durante a listagem"),
+                   "A mensagem de erro deve indicar falha de sistema.");
+
+        GerenciadorDeProdutos.setSimularFalha(false); 
+    }
+
     @Test
     void testBuscarProdutoInexistente() {
         assertNull(gerenciador.buscarPorId(999), "Buscar por ID inexistente deve retornar null.");

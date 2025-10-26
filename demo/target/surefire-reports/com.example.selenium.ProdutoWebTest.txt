@@ -1,30 +1,53 @@
 -------------------------------------------------------------------------------
 Test set: com.example.selenium.ProdutoWebTest
 -------------------------------------------------------------------------------
-Tests run: 5, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 66.59 s <<< FAILURE! -- in com.example.selenium.ProdutoWebTest
-com.example.selenium.ProdutoWebTest.testEdicaoComPrecoInvalido -- Time elapsed: 18.14 s <<< ERROR!
-java.lang.RuntimeException: Falha de Sincronização: Produto com id 1 não encontrado após espera explícita.
-	at com.example.selenium.ListaPage.esperarLinhaDoProduto(ListaPage.java:45)
-	at com.example.selenium.ListaPage.clicarBotaoEditar(ListaPage.java:57)
-	at com.example.selenium.ProdutoWebTest.testEdicaoComPrecoInvalido(ProdutoWebTest.java:120)
+Tests run: 10, Failures: 1, Errors: 1, Skipped: 0, Time elapsed: 153.8 s <<< FAILURE! -- in com.example.selenium.ProdutoWebTest
+com.example.selenium.ProdutoWebTest.testB_FuzzTestingInputLonga -- Time elapsed: 22.01 s <<< ERROR!
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for at least one condition to be valid: presence of element located by: By.id: erro-alerta || presence of element located by: By.id: mensagemErro (tried for 10 second(s) with 500 milliseconds interval)
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:229)
+	at com.example.selenium.ProdutoWebTest.testB_FuzzTestingInputLonga(ProdutoWebTest.java:115)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"css selector","selector":"#mensagemErro"}
+  (Session info: chrome=141.0.7390.108)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '24.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [3c560614852632d82b23179e4cea2ebb, findElement {using=id, value=mensagemErro}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 141.0.7390.108, chrome: {chromedriverVersion: 141.0.7390.122 (b477534e7e1..., userDataDir: C:\Users\Robers\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64725}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64725/devtoo..., se:cdpVersion: 141.0.7390.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 3c560614852632d82b23179e4cea2ebb
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:200)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:175)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:607)
+	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:364)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:358)
+	at org.openqa.selenium.support.ui.ExpectedConditions$6.apply(ExpectedConditions.java:171)
+	at org.openqa.selenium.support.ui.ExpectedConditions$6.apply(ExpectedConditions.java:168)
+	at org.openqa.selenium.support.ui.ExpectedConditions$49.apply(ExpectedConditions.java:1396)
+	at org.openqa.selenium.support.ui.ExpectedConditions$49.apply(ExpectedConditions.java:1390)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:204)
+	... 4 more
 
-com.example.selenium.ProdutoWebTest.testFluxoCompletoDeEdicao -- Time elapsed: 18.11 s <<< ERROR!
-java.lang.RuntimeException: Falha de Sincronização: Produto com id 1 não encontrado após espera explícita.
-	at com.example.selenium.ListaPage.esperarLinhaDoProduto(ListaPage.java:45)
-	at com.example.selenium.ListaPage.clicarBotaoEditar(ListaPage.java:57)
-	at com.example.selenium.ProdutoWebTest.testFluxoCompletoDeEdicao(ProdutoWebTest.java:92)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-
-com.example.selenium.ProdutoWebTest.testZ_RemocaoDeProduto -- Time elapsed: 18.19 s <<< ERROR!
-java.lang.RuntimeException: Falha de Sincronização: Produto com id 1 não encontrado após espera explícita.
-	at com.example.selenium.ListaPage.esperarLinhaDoProduto(ListaPage.java:45)
-	at com.example.selenium.ListaPage.removerProduto(ListaPage.java:51)
-	at com.example.selenium.ProdutoWebTest.testZ_RemocaoDeProduto(ProdutoWebTest.java:146)
+com.example.selenium.ProdutoWebTest.testFluxoCompletoDeEdicao -- Time elapsed: 10.85 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: O nome deve ser atualizado. ==> expected: <Mouse Sem Fio 2.0 (Editado)> but was: <Produto Temp Editavel>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1152)
+	at com.example.selenium.ProdutoWebTest.testFluxoCompletoDeEdicao(ProdutoWebTest.java:209)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)

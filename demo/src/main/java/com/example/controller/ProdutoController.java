@@ -17,7 +17,11 @@ public class ProdutoController {
     }
 
     public void listar(Context ctx) {
-        ctx.render("produtos/lista.html", Map.of("produtos", service.listarTodos())); 
+        try {
+            ctx.render("produtos/lista.html", Map.of("produtos", service.listarTodos())); 
+        } catch (RuntimeException e) {
+            ctx.status(500).render("erro.html", Map.of("mensagem", "Erro de Serviço (500): Falha na comunicação com o sistema."));
+        }
     }
     
     public void exibirFormularioCadastro(Context ctx) {
@@ -26,11 +30,16 @@ public class ProdutoController {
 
     public void exibirFormularioEdicao(Context ctx) {
         int id = Integer.parseInt(ctx.pathParam("id"));
-        Produto produto = service.buscarPorId(id);
-        if (produto != null) {
-             ctx.render("produtos/edicao.html", Map.of("produto", produto, "titulo", "Editar Produto"));
-        } else {
-             ctx.status(404).render("erro.html", Map.of("mensagem", "Produto não encontrado para edição."));
+        
+        try {
+            Produto produto = service.buscarPorId(id);
+            if (produto != null) {
+                ctx.render("produtos/edicao.html", Map.of("produto", produto, "titulo", "Editar Produto"));
+            } else {
+                ctx.status(404).render("erro.html", Map.of("mensagem", "Produto não encontrado para edição."));
+            }
+        } catch (RuntimeException e) {
+            ctx.status(500).render("erro.html", Map.of("mensagem", "Erro de Serviço (500): Falha ao buscar produto."));
         }
     }
 
@@ -42,8 +51,10 @@ public class ProdutoController {
             service.adicionar(nome, preco);
             ctx.redirect("/produtos");
             
-        } catch (Exception e) { 
-            ctx.status(400).render("erro.html", Map.of("mensagem", "Erro ao cadastrar: " + e.getMessage()));
+        } catch (IllegalArgumentException e) { 
+            ctx.status(400).render("erro.html", Map.of("mensagem", "Erro de Validação: " + e.getMessage()));
+        } catch (RuntimeException e) {
+            ctx.render("erro.html", Map.of("mensagem", "Erro de Sistema Inesperado (500): Tente novamente."));
         }
     }
     
@@ -56,8 +67,10 @@ public class ProdutoController {
             service.atualizar(id, nome, preco);
             ctx.redirect("/produtos");
             
-        } catch (Exception e) {
-             ctx.status(400).render("erro.html", Map.of("mensagem", "Erro ao atualizar: " + e.getMessage()));
+        } catch (IllegalArgumentException e) {
+            ctx.status(400).render("erro.html", Map.of("mensagem", "Erro de Validação: " + e.getMessage()));
+        } catch (RuntimeException e) {
+            ctx.render("erro.html", Map.of("mensagem", "Erro de Sistema Inesperado (500): Tente novamente."));
         }
     }
     
@@ -70,7 +83,9 @@ public class ProdutoController {
                 ctx.status(404).render("erro.html", Map.of("mensagem", "Produto não encontrado para remoção."));
             }
         } catch (NumberFormatException e) {
-             ctx.status(400).render("erro.html", Map.of("mensagem", "ID inválido."));
+            ctx.status(400).render("erro.html", Map.of("mensagem", "ID inválido."));
+        } catch (RuntimeException e) {
+            ctx.render("erro.html", Map.of("mensagem", "Erro de Sistema Inesperado (500): Tente novamente."));
         }
     }
 }

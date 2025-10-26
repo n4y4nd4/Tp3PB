@@ -15,8 +15,12 @@ public class CadastroPage {
     }
     
     public void cadastrarProduto(String nome, String preco) {
+        driver.findElement(inputNome).clear(); 
+        driver.findElement(inputPreco).clear();
+        
         driver.findElement(inputNome).sendKeys(nome);
         driver.findElement(inputPreco).sendKeys(preco);
+        
         driver.findElement(btnSalvar).click();
     }
     
